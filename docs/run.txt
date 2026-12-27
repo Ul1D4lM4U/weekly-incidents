@@ -1,0 +1,7 @@
+{'origen': 13, 'cuarentena': 6, 'fuera': 1, 'semana': 6, 'abierto': 3, 'cerrado': 2, 'otros': 1, 'media_horas': 14.0}
+motivo
+cierre incoherente    2
+duplicado             1
+fecha inválida        1
+faltan campos         1
+estado desconocido    1
