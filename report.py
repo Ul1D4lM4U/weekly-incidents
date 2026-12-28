@@ -19,19 +19,19 @@ STATES = {
 
 def sample(path):
     rows = [
-        ["T01", "Red", " Nuevo ", "2026-03-02", ""],
-        ["t01 ", "Red", "cerrado", "2026-03-02", "2026-03-05"],
-        ["T02", "Acceso", "Resuelto", "2026-03-03 08:00", "2026-03-03 12:00"],
-        ["T03", "red", "pendiente", "2026-03-08", ""],
-        ["T04", "Equipo", "Cancelado", "2026-03-06", ""],
-        ["T05", "Red", "Cerrado", "2026-03-07", ""],
-        ["T06", "Red", "Nuevo", "03/04/26", ""],
-        ["", "Red", "Nuevo", "2026-03-04", ""],
-        ["T07", "Equipo", "Nuevo", "2026-03-09", ""],
-        ["T08", "Acceso", "cerrado", "2026-03-04", "2026-03-05"],
-        ["T09", "Equipo", "cerrado", "2026-03-06", "2026-03-04"],
-        ["T10", "Red", "escalado", "2026-03-04", ""],
-        ["T05", "Red", "En curso", "2026-03-07", ""],
+        ["T01", "Pizza fría", " Nuevo ", "2026-03-07", ""],
+        ["t01 ", "Pizza fría", "cerrado", "2026-03-02", "2026-03-05"],
+        ["T02", "Faltó la fainá", "Resuelto", "2026-03-03 08:00", "2026-03-03 12:00"],
+        ["T03", "pizza fría", "pendiente", "2026-03-08", ""],
+        ["T04", "Pedido cruzado", "Cancelado", "2026-03-06", ""],
+        ["T05", "Pizza fría", "Cerrado", "2026-03-07", ""],
+        ["T06", "Pizza fría", "Nuevo", "03/04/26", ""],
+        ["", "Pizza fría", "Nuevo", "2026-03-04", ""],
+        ["T07", "Pedido cruzado", "Nuevo", "2026-03-09", ""],
+        ["T08", "Faltó la fainá", "cerrado", "2026-03-06", "2026-03-07"],
+        ["T09", "Pedido cruzado", "cerrado", "2026-03-06", "2026-03-04"],
+        ["T10", "Pizza fría", "escalado", "2026-03-04", ""],
+        ["T05", "Pizza fría", "En curso", "2026-03-07", ""],
     ]
     save(path, {"Entrada": pd.DataFrame(rows, columns=FIELDS)})
 

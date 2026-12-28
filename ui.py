@@ -71,7 +71,7 @@ def home():
             rejected=sheets["Cuarentena"].to_dict("records"),
             start=start,
             period=f"{monday:%d/%m} — {sunday:%d/%m/%Y}",
-            name=upload.filename if upload else "Ejemplo",
+            name=upload.filename if upload else "Pizzería La Última Porción · Demo",
             m=metrics,
             categories=sheets["Categorias"].values.tolist(),
             errors=sheets["Cuarentena"].motivo.value_counts().items(),

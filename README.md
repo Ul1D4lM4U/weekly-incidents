@@ -2,7 +2,7 @@
 
 El proceso lee la primera hoja con pandas, valida y concilia las filas y escribe cinco hojas con openpyxl. [Entrada de prueba](docs/input.xlsx) · [Reporte](docs/report.xlsx) · [Consola](docs/run.txt)
 
-El gráfico muestra las altas por día y estado. Abrí Cuarentena para examinar las filas rechazadas o elegí Analizar Excel para cambiar el archivo y la semana.
+La pizzería ficticia La Última Porción recibe reclamos por pizzas frías, pedidos cruzados y entregas sin fainá. El gráfico muestra las altas por día y estado. Abrí Cuarentena para examinar las filas rechazadas o elegí Analizar Excel para cambiar el archivo y la semana.
 
 ![Interfaz de Pulso con datos ficticios](docs/ui.png)
 
