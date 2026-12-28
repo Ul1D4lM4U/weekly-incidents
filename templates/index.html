@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso · Incidencias</title>
+<link rel="stylesheet" href="/static/app.css">
+<header><nav><span>Pulso</span><small>Analítica de soporte</small></nav></header>
+<main>
+<div class="row"><h1>Incidencias semanales</h1>
+{% if data %}<a class="btn" download="reporte-{{start}}.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,{{data}}">↓ Descargar reporte</a>{% endif %}</div>
+<p>Subí un Excel o dejá el campo vacío para usar el <a href="/ejemplo.xlsx">archivo de ejemplo</a>.</p>
+<section>
+<form method="post" enctype="multipart/form-data">
+<label>Archivo Excel · hasta 5 MB<input name="file" type="file" accept=".xlsx"></label>
+<label>Lunes de inicio<input name="start" type="date" required value="{{start}}"></label>
+<button>Analizar semana</button>
+</form>
+{% if error %}<strong role="alert">{{error}}</strong>{% endif %}
+</section>
+{% if m %}
+<div class="stats">
+{% for title,num in [('Tickets de la semana',m.semana),('Abiertos',m.abierto),('Cerrados',m.cerrado),('Otros estados',m.otros),('Resolución media',('%.1f h'|format(m.media_horas)) if m.cerrado else '—')] %}
+<div><small>{{title}}</small><b>{{num}}</b></div>
+{% endfor %}
+</div>
+<div class="grid">
+<section><h2>Tickets por categoría</h2>
+<p>{{name}} · {{period}}</p>
+{% for category,n in categories %}
+<div class="line"><div class="row"><b>{{category}}</b><b>{{n}}</b></div>
+<meter min="0" max="{{m.semana}}" value="{{n}}"></meter></div>
+{% else %}<p>Sin tickets en esta semana.</p>{% endfor %}
+</section>
+<section><div class="row"><h2>Filas en cuarentena</h2><em>{{m.cuarentena}}</em></div>
+{% for reason,n in errors %}<div class="line row"><span>{{reason|capitalize}}</span><b>{{n}}</b></div>
+{% else %}<p>Todas las filas son válidas.</p>{% endfor %}</section>
+</div>
+<p>{{m.origen}} filas leídas · {{m.fuera}} fuera de la semana · {{m.cuarentena}} en cuarentena</p>
+{% endif %}
+</main></html>

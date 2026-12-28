@@ -1,6 +1,18 @@
-# Incidencias semanales
+# Pulso · Incidencias semanales
 
-El pipeline CLI lee la primera hoja con pandas, valida y concilia las filas y escribe cinco hojas con openpyxl. [Entrada de prueba](docs/input.xlsx) · [Reporte](docs/report.xlsx) · [Consola](docs/run.txt)
+El proceso lee la primera hoja con pandas, valida y concilia las filas y escribe cinco hojas con openpyxl. [Entrada de prueba](docs/input.xlsx) · [Reporte](docs/report.xlsx) · [Consola](docs/run.txt)
+
+![Interfaz de Pulso con datos ficticios](docs/ui.png)
+
+## Demo local
+
+Desde la raíz del repositorio, con uv instalado, ejecutá
+
+```sh
+uv run --python 3.12 --with-requirements requirements.txt ui.py
+```
+
+Abrí [Pulso](http://127.0.0.1:5181). La pantalla inicial analiza un Excel ficticio. Probá otro archivo con las mismas columnas, elegí un lunes y descargá el reporte. El límite de envío es de 5 MB. Los archivos temporales se eliminan al terminar cada análisis.
 
 ## Reproducir con uv y Python 3.12
 

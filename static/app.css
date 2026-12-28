@@ -1,0 +1,282 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #19243a;
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  --accent: #3657ca;
+  --wash: #edf1ff;
+}
+main,
+nav {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header {
+  background: #131e35;
+  color: white;
+}
+nav,
+.row,
+form,
+.stats,
+article {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav,
+.row,
+article {
+  justify-content: space-between;
+}
+nav {
+  height: 70px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  font-size: 21px;
+}
+nav span:before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(
+    135deg,
+    #fff 33%,
+    transparent 33% 42%,
+    #99afff 42% 68%,
+    transparent 68% 77%,
+    #fff 77%
+  );
+  vertical-align: -4px;
+  border-radius: 6px;
+  margin-right: 11px;
+}
+nav small {
+  color: #d2dcf1;
+  letter-spacing: 0.5px;
+}
+main {
+  padding: 38px 0 70px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(31px, 4vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -1.7px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.45px;
+  margin-bottom: 16px;
+}
+p,
+small,
+label {
+  color: #566580;
+}
+small,
+label {
+  display: block;
+  font-size: 13px;
+}
+p {
+  margin: 9px 0;
+}
+section,
+article,
+.stats > div,
+.add {
+  padding: 24px;
+  border: 1px solid #dde3ee;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 3px 6px #14296304;
+  min-width: 0;
+}
+.stats,
+.grid,
+.add,
+section + section {
+  margin-top: 20px;
+}
+.stats {
+  margin-bottom: 20px;
+  gap: 16px;
+}
+.stats > div {
+  flex: 1;
+  padding: 18px 24px;
+}
+.stats b {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -1px;
+  line-height: 1.25;
+  margin-top: 5px;
+}
+.stats > div:first-child {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+.stats > div:first-child small {
+  color: #fff;
+}
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: start;
+}
+.grid > section {
+  margin: 0;
+}
+input,
+select,
+button,
+.btn {
+  border: 1px solid #ced6e4;
+  background: white;
+  border-radius: 9px;
+  padding: 11px 14px;
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+.btn {
+  font-weight: 600;
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover,
+.btn:hover {
+  filter: brightness(0.92);
+}
+.light,
+em {
+  background: var(--wash);
+  color: var(--accent);
+}
+em {
+  font: 600 13px system-ui;
+  padding: 6px 11px;
+  border-radius: 20px;
+  display: inline-block;
+}
+label input,
+label select {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  color: #19243a;
+  width: 100%;
+}
+label {
+  flex: 1;
+}
+form {
+  align-items: end;
+}
+a {
+  color: var(--accent);
+}
+.line {
+  padding: 16px 0;
+  border-top: 1px solid #e6eaf1;
+  overflow-wrap: anywhere;
+}
+.line:last-child {
+  padding-bottom: 0;
+}
+strong[role="alert"] {
+  display: block;
+  color: #a43128;
+  margin: 14px 0;
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .stats > div,
+  section,
+  article,
+  .add {
+    padding: 15px;
+  }
+  label {
+    flex-basis: 100%;
+  }
+  main {
+    padding-top: 24px;
+  }
+  nav {
+    font-size: 18px;
+  }
+  nav small {
+    font-size: 12px;
+  }
+  form {
+    gap: 9px;
+  }
+}
+body {
+  --accent: #006e78;
+  --wash: #e1f5f6;
+  overflow-wrap: anywhere;
+}
+header {
+  background: #083844;
+}
+meter {
+  width: 100%;
+  height: 20px;
+  accent-color: var(--accent);
+}
+meter::-webkit-meter-bar {
+  background: #e9f1f3;
+  border: 0;
+}
+meter::-webkit-meter-optimum-value {
+  background: #09a69d;
+  border-radius: 12px;
+}
+.line:nth-child(even) meter::-webkit-meter-optimum-value {
+  background: #5375dc;
+}
+h2 + em {
+  margin-bottom: 16px;
+}
+@media (max-width: 760px) {
+  .stats > div:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stats > div:last-child b {
+    margin: 0;
+  }
+}
