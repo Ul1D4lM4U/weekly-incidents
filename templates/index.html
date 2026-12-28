@@ -1,40 +1,44 @@
-<!doctype html>
-<html lang="es">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulso · Incidencias</title>
-<link rel="stylesheet" href="/static/app.css">
-<header><nav><span>Pulso</span><small>Analítica de soporte</small></nav></header>
-<main>
-<div class="row"><h1>Incidencias semanales</h1>
-{% if data %}<a class="btn" download="reporte-{{start}}.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,{{data}}">↓ Descargar reporte</a>{% endif %}</div>
-<p>Subí un Excel o dejá el campo vacío para usar el <a href="/ejemplo.xlsx">archivo de ejemplo</a>.</p>
-<section>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulso · Incidencias</title><link rel="stylesheet" href="/static/app.css">
+<header class="end"><div class="brand"><i class="chart-no-axes-combined"></i>Pulso</div>
+<div class="row"><button class="btn" onclick="document.querySelector('dialog').showModal()"><i class="upload"></i>Analizar Excel</button>
+{% if data %}<a class="ts-button" download="reporte-{{start}}.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,{{data}}"><i class="download"></i>Descargar reporte</a>{% endif %}</div></header>
+<dialog><div class="end"><h2>Analizar Excel</h2><button aria-label="Cerrar" onclick="this.closest('dialog').close()"><i class="x"></i></button></div>
 <form method="post" enctype="multipart/form-data">
 <label>Archivo Excel · hasta 5 MB<input name="file" type="file" accept=".xlsx"></label>
+<p>Sin archivo, se analiza la <a href="/ejemplo.xlsx">planilla de ejemplo</a>.</p>
 <label>Lunes de inicio<input name="start" type="date" required value="{{start}}"></label>
-<button>Analizar semana</button>
-</form>
-{% if error %}<strong role="alert">{{error}}</strong>{% endif %}
-</section>
+<button class="ts-button">Analizar semana</button></form></dialog>
+<main>
+{% if error %}<p role="alert">{{error}}</p><a href="/">Volver al ejemplo</a>{% endif %}
 {% if m %}
-<div class="stats">
-{% for title,num in [('Tickets de la semana',m.semana),('Abiertos',m.abierto),('Cerrados',m.cerrado),('Otros estados',m.otros),('Resolución media',('%.1f h'|format(m.media_horas)) if m.cerrado else '—')] %}
-<div><small>{{title}}</small><b>{{num}}</b></div>
+<div class="end"><h1 class="ts-title">Incidencias semanales</h1><div class="row"><i class="calendar-days"></i>{{period}}</div></div>
+<p class="source row"><i class="file-spreadsheet"></i>{{name}} · {{m.origen}} filas leídas · {{m.fuera}} fuera de la semana</p>
+<nav><button aria-pressed="true">Resumen</button><button aria-pressed="false">Cuarentena ({{m.cuarentena}})</button></nav>
+<section>
+<div class="board">
+<div class="activity">
+<div class="end"><div class="row"><strong>{{m.semana}}</strong>tickets esta semana</div><div class="muted">Resolución media <b>{{('%.1f h'|format(m.media_horas)) if m.cerrado else '—'}}</b></div></div>
+<div class="plot">
+{% for label,n,values in days %}
+<div class="day"><b>{{n}}</b>{% for v in values %}<div class="segment c{{loop.index}}" style="height:{{v/peak*78}}%" title="{{['Abiertos','Cerrados','Otros'][loop.index0]}} · {{v}}"></div>{% endfor %}<small>{{label}}</small></div>
 {% endfor %}
 </div>
-<div class="grid">
-<section><h2>Tickets por categoría</h2>
-<p>{{name}} · {{period}}</p>
-{% for category,n in categories %}
-<div class="line"><div class="row"><b>{{category}}</b><b>{{n}}</b></div>
-<meter min="0" max="{{m.semana}}" value="{{n}}"></meter></div>
-{% else %}<p>Sin tickets en esta semana.</p>{% endfor %}
-</section>
-<section><div class="row"><h2>Filas en cuarentena</h2><em>{{m.cuarentena}}</em></div>
-{% for reason,n in errors %}<div class="line row"><span>{{reason|capitalize}}</span><b>{{n}}</b></div>
-{% else %}<p>Todas las filas son válidas.</p>{% endfor %}</section>
+<div class="row legend">{% for title,n in [('Abiertos',m.abierto),('Cerrados',m.cerrado),('Otros',m.otros)] %}<span><mark class="c{{loop.index}}"></mark>{{title}} <b>{{n}}</b></span>{% endfor %}</div>
 </div>
-<p>{{m.origen}} filas leídas · {{m.fuera}} fuera de la semana · {{m.cuarentena}} en cuarentena</p>
-{% endif %}
-</main></html>
+<div class="categories"><h2>Por categoría</h2>
+{% for category,n in categories %}<div class="end"><span>{{category}}</span><b>{{n}}</b></div><div class="track"><div style="width:{{100*n/m.semana}}%"></div></div>
+{% else %}<p>Sin incidencias en este período.</p>{% endfor %}</div>
+</div>
+<button class="notice end" onclick="document.querySelectorAll('nav button')[1].click()"><span class="row"><i class="triangle-alert"></i>{{m.cuarentena}} filas en cuarentena</span>Revisar motivos</button>
+</section>
+<section hidden>
+<h2>Filas excluidas</h2>
+{% for row in rejected %}
+<div class="rejection"><b>{{row.ticket or 'Sin código'}}</b><span>{{row.categoria}}</span><span>{{row.alta}}</span><span>{{row.motivo|capitalize}}</span></div>
+{% else %}<p>No se encontraron errores.</p>{% endfor %}</section>
+{% endif %}</main>
+<script>
+const views=document.querySelectorAll('section'),tabs=document.querySelectorAll('nav button')
+tabs.forEach((b,i)=>b.onclick=()=>{views.forEach((view,j)=>{view.hidden=i!==j;tabs[j].setAttribute('aria-pressed',i===j)});b.focus()})
+</script></html>

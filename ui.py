@@ -47,14 +47,28 @@ def home():
         try:
             metrics = run(src, out, monday)
             sheets = pd.read_excel(
-                out, sheet_name=["Categorias", "Cuarentena"], keep_default_na=False
+                out,
+                sheet_name=["Categorias", "Cuarentena", "Semana"],
+                keep_default_na=False,
             )
         except Exception:
             return invalid(
                 "Revisá el Excel y la fecha. Usá las columnas del ejemplo en la primera hoja."
             )
+        week = sheets["Semana"]
+        days = []
+        for i, day in enumerate(["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]):
+            stamp = monday + timedelta(days=i)
+            counts = week.loc[
+                pd.to_datetime(week.alta).dt.date == stamp, "estado"
+            ].value_counts()
+            values = [int(counts.get(k, 0)) for k in ("abierto", "cerrado", "otros")]
+            days.append((f"{day} {stamp.day}", sum(values), values))
         return render_template(
             "index.html",
+            days=days,
+            peak=max([1] + [d[1] for d in days]),
+            rejected=sheets["Cuarentena"].to_dict("records"),
             start=start,
             period=f"{monday:%d/%m} — {sunday:%d/%m/%Y}",
             name=upload.filename if upload else "Ejemplo",

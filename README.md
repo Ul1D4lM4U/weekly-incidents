@@ -2,6 +2,8 @@
 
 El proceso lee la primera hoja con pandas, valida y concilia las filas y escribe cinco hojas con openpyxl. [Entrada de prueba](docs/input.xlsx) · [Reporte](docs/report.xlsx) · [Consola](docs/run.txt)
 
+El gráfico muestra las altas por día y estado. Abrí Cuarentena para examinar las filas rechazadas o elegí Analizar Excel para cambiar el archivo y la semana.
+
 ![Interfaz de Pulso con datos ficticios](docs/ui.png)
 
 ## Demo local
@@ -34,3 +36,7 @@ Para recrear la entrada, reemplazá docs/input.xlsx por una ruta nueva y agregá
 ## Control de totales
 
 De 13 filas, seis van a cuarentena, una queda fuera de semana y seis entran al análisis. Tres abiertas, dos cerradas y una cancelada. La media de 4 y 24 horas es 14 h. Los tests releen las hojas y verifican también un origen vacío y una fecha inicial inválida. El proceso trabaja en memoria.
+
+## Recursos de interfaz
+
+Diseño adaptado con [Taste Skill](https://github.com/Leonxlnx/taste-skill). Iconos de [Lucide](https://lucide.dev). Las licencias de los iconos y la tipografía acompañan a los archivos de estilo.
